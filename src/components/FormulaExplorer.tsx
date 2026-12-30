@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight, Clock } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { FORMULAS } from '../data/formulas';
 import { HERB_BY_ID } from '../data/herbs';
 import { PREP_TYPE_LABELS, SOURCE_LABELS, UI_COPY, tText } from '../data/i18n';
@@ -10,6 +10,8 @@ import {
   formatWeight,
   matchesFormulaQuery,
 } from '../utils/format';
+
+const PAGE_SIZE = 18;
 
 interface FormulaExplorerProps {
   lang: Lang;
@@ -31,24 +33,53 @@ export function FormulaExplorer({
   const copy = UI_COPY[lang];
   const [prepFilter, setPrepFilter] = useState<'all' | FormulaPrepType>('all');
   const [sourceFilter, setSourceFilter] = useState<'all' | ClassicSource>('all');
+  const [page, setPage] = useState<number>(1);
 
   const filtered = useMemo(() => {
     return FORMULAS.filter((f) => {
       if (!matchesFormulaQuery(f, searchQuery)) return false;
       if (prepFilter !== 'all' && f.prepType !== prepFilter) return false;
       if (sourceFilter !== 'all') {
-        if (sourceFilter === 'shennong' && f.classicOrigin === 'gangmu') return false;
-        if (sourceFilter === 'gangmu' && f.classicOrigin === 'shennong') return false;
+        if (sourceFilter === 'shennong' && f.classicOrigin !== 'shennong' && f.classicOrigin !== 'both') {
+          return false;
+        }
+        if (sourceFilter === 'gangmu' && f.classicOrigin !== 'gangmu' && f.classicOrigin !== 'both') {
+          return false;
+        }
+        if (sourceFilter === 'shiyi' && f.classicOrigin !== 'shiyi') {
+          return false;
+        }
       }
       return true;
     });
   }, [searchQuery, prepFilter, sourceFilter]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [searchQuery, prepFilter, sourceFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageFormulas = useMemo(
+    () => filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filtered, safePage]
+  );
+
+  const goToPage = (next: number) => {
+    setPage(Math.max(1, Math.min(totalPages, next)));
+    const heading = document.getElementById('formulas-heading');
+    if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <section aria-labelledby="formulas-heading">
       <div className="section-head">
         <div>
-          <h2 id="formulas-heading">{copy.formulas.title}</h2>
+          <h2 id="formulas-heading">
+            {lang === 'zh'
+              ? `三大本草经典 · 日常药方库（共 ${FORMULAS.length} 首）`
+              : `Classical Daily Formulas Compendium (${FORMULAS.length} Formulas)`}
+          </h2>
           <p>{copy.formulas.subtitle}</p>
         </div>
       </div>
@@ -81,6 +112,7 @@ export function FormulaExplorer({
               <option value="all">{copy.filters.all}</option>
               <option value="shennong">{tText(SOURCE_LABELS.shennong, lang)}</option>
               <option value="gangmu">{tText(SOURCE_LABELS.gangmu, lang)}</option>
+              <option value="shiyi">{tText(SOURCE_LABELS.shiyi, lang)}</option>
             </select>
           </div>
 
@@ -92,7 +124,7 @@ export function FormulaExplorer({
       </div>
 
       <div className="formulas-grid">
-        {filtered.map((formula) => {
+        {pageFormulas.map((formula) => {
           const est = estimateFormulaCost(formula, 1, currency);
           return (
             <article key={formula.id} className="formula-card">
@@ -104,7 +136,13 @@ export function FormulaExplorer({
                   </div>
                   <div className="herb-en">{formula.enName}</div>
                 </div>
-                <span className={`seal-stamp ${formula.classicOrigin === 'gangmu' ? 'gangmu' : ''}`}>
+                <span
+                  className={`seal-stamp ${
+                    formula.classicOrigin === 'gangmu' || formula.classicOrigin === 'shiyi'
+                      ? 'gangmu'
+                      : ''
+                  }`}
+                >
                   {tText(PREP_TYPE_LABELS[formula.prepType], lang)}
                 </span>
               </div>
@@ -149,7 +187,15 @@ export function FormulaExplorer({
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginTop: 'auto' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginTop: 'auto',
+                }}
+              >
                 <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
                   {tText(SOURCE_LABELS[formula.classicOrigin], lang)}
                 </span>
@@ -167,6 +213,43 @@ export function FormulaExplorer({
           );
         })}
       </div>
+
+      {totalPages > 1 && (
+        <nav className="pagination-bar" aria-label="Formula pagination">
+          <button
+            id="formulas-prev-page"
+            type="button"
+            className="btn-ghost"
+            disabled={safePage <= 1}
+            onClick={() => goToPage(safePage - 1)}
+          >
+            <ChevronLeft size={15} />
+            {copy.filters.prevPage}
+          </button>
+          <div className="pagination-pages">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                type="button"
+                className={`page-num-btn ${p === safePage ? 'active' : ''}`}
+                onClick={() => goToPage(p)}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+          <button
+            id="formulas-next-page"
+            type="button"
+            className="btn-ghost"
+            disabled={safePage >= totalPages}
+            onClick={() => goToPage(safePage + 1)}
+          >
+            {copy.filters.nextPage}
+            <ChevronRight size={15} />
+          </button>
+        </nav>
+      )}
     </section>
   );
 }

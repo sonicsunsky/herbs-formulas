@@ -36,8 +36,8 @@ export type Meridian =
   | 'bladder'
   | 'pericardium';
 
-export type ClassicSource = 'shennong' | 'gangmu' | 'both';
-export type ClassicGrade = 'superior' | 'middle' | 'lower' | 'gangmu-entry';
+export type ClassicSource = 'shennong' | 'gangmu' | 'shiyi' | 'both';
+export type ClassicGrade = 'superior' | 'middle' | 'lower' | 'gangmu-entry' | 'shiyi-entry';
 export type PriceTier = 'budget' | 'moderate' | 'premium' | 'rare';
 
 export type UsageMethod =
@@ -55,6 +55,7 @@ export type DecoctionSpecial =
   | 'add-last'
   | 'wrap-decoct'
   | 'simmer-separate'
+  | 'dissolve'
   | 'steep';
 
 export interface Herb {
@@ -67,6 +68,7 @@ export interface Herb {
   category: HerbCategory;
   classicSource: ClassicSource;
   classicGrade: ClassicGrade;
+  foodMedicineHomology?: boolean;
   classicQuote: BilingualText;
   properties: {
     nature: HerbNature;

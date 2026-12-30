@@ -1179,6 +1179,60 @@
   color: #faf7f0;
 }
 
+/* ================= PAGINATION & FMH BADGE ================= */
+.chip-fmh {
+  background: #e5f1e9;
+  color: #1f5a3c;
+  border: 1px solid rgba(31, 90, 60, 0.22);
+  font-weight: 600;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.pagination-bar button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.page-num-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  transition: all 0.16s;
+}
+
+.page-num-btn:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.page-num-btn.active {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--ink-inverse);
+}
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .hero-frame {

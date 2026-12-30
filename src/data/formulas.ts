@@ -1,6 +1,7 @@
 import type { Formula } from '../types/tcm';
+import { FORMULAS_PART_2 } from './formulasPart2';
 
-export const FORMULAS: Formula[] = [
+const FORMULAS_PART_1: Formula[] = [
   {
     id: 'sheng-mai-yin',
     zhName: '生脉饮',
@@ -716,3 +717,6 @@ export const FORMULAS: Formula[] = [
     tags: ['sleep', 'calm', 'liver', 'classic', 'shennong'],
   },
 ];
+
+export const FORMULAS: Formula[] = [...FORMULAS_PART_1, ...FORMULAS_PART_2];
+

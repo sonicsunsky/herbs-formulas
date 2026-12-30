@@ -24,16 +24,16 @@ export const UI_COPY = {
       guide: 'Decoction & Storage',
     },
     hero: {
-      eyebrow: 'Bilingual TCM Reference · Shennong Bencao Jing & Bencao Gangmu',
+      eyebrow: 'Bilingual TCM Reference · Shennong Bencao Jing, Bencao Gangmu & Shiyi',
       title: 'The Complete Guide to Chinese Medicinal Herbs & Daily Classical Formulas',
       subtitle:
-        'Explore 40 essential Chinese herbs with Four Natures, Five Flavors, meridian tropism, global reference pricing, dosage, decoction steps, and home storage—plus combine herbs into 20 classical daily formulas.',
-      searchPlaceholder: 'Search by herb, Pinyin, Latin name, symptom, or formula (e.g., Astragalus, 黄芪, sleep, eyes)...',
+        'Explore 218 high-frequency Chinese herbs—covering Food-Medicine Homology staples and classics from Shennong Bencao Jing, Bencao Gangmu, and Bencao Gangmu Shiyi—with properties, global prices, decoction, storage, and 91 daily formulas.',
+      searchPlaceholder: 'Search 218 herbs & 91 formulas by name, Pinyin, Latin, or goal (e.g., Astragalus, 西洋参, sleep, cough)...',
       quickFiltersLabel: 'Common daily wellness goals:',
       stats: {
-        herbs: 'Classic Herbs',
+        herbs: 'High-Freq Herbs',
         formulas: 'Daily Formulas',
-        classics: 'Foundational Classics',
+        classics: 'Bencao Classics',
         languages: 'Bilingual Guide',
       },
     },
@@ -46,6 +46,7 @@ export const UI_COPY = {
       { id: 'throat', label: 'Throat & Lungs' },
       { id: 'blood', label: 'Blood & Radiance' },
       { id: 'warming', label: 'Warming & Cold Hands' },
+      { id: 'food-grade', label: 'Food-Medicine Homology' },
     ],
     filters: {
       all: 'All',
@@ -54,6 +55,7 @@ export const UI_COPY = {
       source: 'Classic Text',
       decoction: 'Decoction Rule',
       priceTier: 'Price Tier',
+      fmhOnly: 'Food-Medicine Homology Only',
       reset: 'Reset Filters',
       showing: 'Showing',
       of: 'of',
@@ -66,6 +68,9 @@ export const UI_COPY = {
       sortPriceAsc: 'Price: Low → High',
       sortPriceDesc: 'Price: High → Low',
       sortName: 'Name (A–Z)',
+      prevPage: 'Previous',
+      nextPage: 'Next',
+      pageLabel: 'Page',
     },
     card: {
       priceRef: 'Ref. Price',
@@ -76,6 +81,7 @@ export const UI_COPY = {
       addToMatcher: 'Add to Matcher',
       inMatcher: 'In Matcher',
       usedIn: 'formulas',
+      fmhBadge: 'Food-Medicine',
     },
     detail: {
       backToList: 'Back to Materia Medica',
@@ -87,7 +93,7 @@ export const UI_COPY = {
       meridians: 'Meridians (Gui Jing)',
       toxicity: 'Safety Profile',
       toxicityNone: 'Non-toxic (Traditional)',
-      toxicitySlight: 'Mild caution',
+      toxicitySlight: 'Mild caution / Processed only',
       sections: {
         properties: 'Properties & Meridians',
         pricing: 'Reference Pricing & Buying Tips',
@@ -122,9 +128,9 @@ export const UI_COPY = {
       copied: 'Link Copied',
     },
     formulas: {
-      title: 'Shennong Bencao Jing & Bencao Gangmu Daily Formulas',
+      title: '91 Classical Daily Formulas from the Three Bencao Classics',
       subtitle:
-        'Time-tested everyday teas, soups, congees, and decoctions assembled from classical herbs, complete with Monarch–Minister–Assistant–Envoy (Jun-Chen-Zuo-Shi) roles and cost calculators.',
+        'Time-tested everyday teas, soups, congees, and decoctions assembled from Shennong Bencao Jing, Bencao Gangmu, and Bencao Gangmu Shiyi—with Jun-Chen-Zuo-Shi roles, batch scalers, and brew timers.',
       prepFilter: 'Preparation Type',
       sourceFilter: 'Classical Lineage',
       servings: 'Batch Scaler',
@@ -149,10 +155,10 @@ export const UI_COPY = {
     combiner: {
       title: 'Interactive Herb-to-Formula Matcher',
       subtitle:
-        'Select the Chinese herbs you have on hand (or plan to buy) to immediately discover which Shennong Bencao Jing & Bencao Gangmu daily formulas you can brew—and which missing herbs complete each prescription.',
+        'Select any of the 218 Chinese herbs you have on hand to immediately match 91 classical daily formulas and see which missing herbs complete each prescription.',
       selectedTray: 'Your Selected Herbs',
       clearAll: 'Clear Selection',
-      emptyTray: 'Click any herbs below to build your apothecary basket (try Astragalus, Goji Berry, and Jujube, or Yam and Poria).',
+      emptyTray: 'Click any herbs below to build your apothecary basket (try Astragalus, Goji Berry, and Jujube, or American Ginseng and Dendrobium).',
       quickPresets: 'Try a sample pantry:',
       preset1: 'Office Desk Pantry (Goji, Chrysanthemum, Astragalus, Jujube)',
       preset2: 'Soup Kitchen (Yam, Poria, Lotus Seed, Gorgon Fruit)',
@@ -162,7 +168,7 @@ export const UI_COPY = {
       partialMatch: 'Match',
       haveHerbs: 'In your basket',
       missingHerbs: 'Missing to complete',
-      searchHerbs: 'Filter herbs to add...',
+      searchHerbs: 'Filter 218 herbs to add...',
     },
     guide: {
       title: 'Master Guide: How to Decoct & Store Chinese Medicinal Herbs',
@@ -174,7 +180,7 @@ export const UI_COPY = {
     },
     disclaimer: {
       title: 'Educational & Cultural Reference Notice',
-      body: 'Bencao Atlas is an educational reference on Traditional Chinese Medicine classics (Shennong Bencao Jing and Bencao Gangmu), market price benchmarks, and traditional preparation methods. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional or licensed TCM practitioner before taking herbal formulas, especially if pregnant, nursing, or taking prescription medications (such as blood thinners or blood-pressure drugs). Reference prices reflect typical retail ranges and vary by origin, harvest grade, and supplier.',
+      body: 'Bencao Atlas is an educational reference on Traditional Chinese Medicine classics (Shennong Bencao Jing, Bencao Gangmu, and Bencao Gangmu Shiyi), market price benchmarks, and traditional preparation methods. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional or licensed TCM practitioner before taking herbal formulas, especially if pregnant, nursing, or taking prescription medications (such as blood thinners or blood-pressure drugs). Reference prices reflect typical retail ranges and vary by origin, harvest grade, and supplier.',
     },
     footer: {
       tagline: 'Bridging classical Chinese botanical wisdom with clear modern usability.',
@@ -191,16 +197,16 @@ export const UI_COPY = {
       guide: '煎药与储藏',
     },
     hero: {
-      eyebrow: '中英双语出海本草百科 · 《神农本草经》与《本草纲目》',
-      title: '一站式查询中草药药性、参考价格、煎煮储藏与经典日常药方',
+      eyebrow: '中英双语出海本草百科 · 《神农本草经》《本草纲目》《本草纲目拾遗》',
+      title: '一站式查询 218 味高频中草药药性、参考价、煎药储藏与 91 首经典日常药方',
       subtitle:
-        '收录 40 味高频中药材的四气五味、归经、海内外参考价、用法禁忌、规范煎药与家庭储藏指南，并支持按手中已有药材智能匹配 20 首《神农本草经》与《本草纲目》经典日常处方。',
-      searchPlaceholder: '搜索中文名、拼音、英文/拉丁学名、功效或药方（如 黄芪、Astragalus、失眠、护眼、四神汤）...',
+        '全面覆盖国家药食同源核心目录、海外中药房高频药材及《神农本草经》《本草纲目》《本草纲目拾遗》名药，提供四气五味、归经、全球参考价、煎煮储藏指南与智能药材配伍器。',
+      searchPlaceholder: '搜索 218 味药材与 91 首药方（如 西洋参、冬虫夏草、铁皮石斛、藏红花、玉屏风、止咳、助眠）...',
       quickFiltersLabel: '常见日常调理场景：',
       stats: {
-        herbs: '味常用药材',
+        herbs: '味高频实用药材',
         formulas: '首经典日用方',
-        classics: '部本草典籍',
+        classics: '部本草经典',
         languages: '中英双语切换',
       },
     },
@@ -213,6 +219,7 @@ export const UI_COPY = {
       { id: 'throat', label: '润肺利咽' },
       { id: 'blood', label: '养血提气色' },
       { id: 'warming', label: '暖胃驱寒' },
+      { id: 'food-grade', label: '药食同源' },
     ],
     filters: {
       all: '全部',
@@ -221,6 +228,7 @@ export const UI_COPY = {
       source: '典籍出处',
       decoction: '煎煮方式',
       priceTier: '价格区间',
+      fmhOnly: '仅看药食同源',
       reset: '重置筛选',
       showing: '当前显示',
       of: '/',
@@ -233,6 +241,9 @@ export const UI_COPY = {
       sortPriceAsc: '价格：从低到高',
       sortPriceDesc: '价格：从高到低',
       sortName: '拼音 A–Z',
+      prevPage: '上一页',
+      nextPage: '下一页',
+      pageLabel: '第',
     },
     card: {
       priceRef: '参考价',
@@ -243,6 +254,7 @@ export const UI_COPY = {
       addToMatcher: '加入配伍',
       inMatcher: '已选配伍',
       usedIn: '首关联药方',
+      fmhBadge: '药食同源',
     },
     detail: {
       backToList: '返回药材列表',
@@ -254,7 +266,7 @@ export const UI_COPY = {
       meridians: '归经',
       toxicity: '安全性',
       toxicityNone: '无毒（传统本草记载）',
-      toxicitySlight: '有小毒/需慎用',
+      toxicitySlight: '有小毒 / 须炮制慎用',
       sections: {
         properties: '药性与归经',
         pricing: '参考价格与挑选鉴别',
@@ -289,9 +301,9 @@ export const UI_COPY = {
       copied: '已复制链接',
     },
     formulas: {
-      title: '《神农本草经》与《本草纲目》经典日常药方库',
+      title: '三大本草经典 · 91 首高频日常药方库',
       subtitle:
-        '精选 20 首适合日常茶饮、煲汤、煮粥与温和煎服的经典名方，清晰标注君臣佐使配伍逻辑、参考花费、剂次换算与煎煮计时器。',
+        '精选源自《神农本草经》《本草纲目》与《本草纲目拾遗》的 91 首日常茶饮、煲汤、煮粥与温和煎剂，清晰标注君臣佐使配伍、参考花费、剂次换算与煎煮计时器。',
       prepFilter: '剂型/做法',
       sourceFilter: '典籍渊源',
       servings: '份数换算',
@@ -316,10 +328,10 @@ export const UI_COPY = {
     combiner: {
       title: '药材智能配伍组方器',
       subtitle:
-        '勾选你家中已有或准备采购的中草药，系统立即匹配《神农本草经》与《本草纲目》中可直接组成的日常药方，并列出缺少哪几味药材即可凑齐整方。',
+        '在 218 味常用中草药中勾选家中已有或准备采购的药材，系统即时匹配 91 首经典日常药方，并提示缺少哪几味即可凑齐整方。',
       selectedTray: '已选药材篮',
       clearAll: '清空全部',
-      emptyTray: '点击下方任意药材开始配伍（例如试试勾选：黄芪 + 红枣 + 枸杞，或 山药 + 茯苓）。',
+      emptyTray: '点击下方任意药材开始配伍（试试：黄芪 + 红枣 + 枸杞，或 西洋参 + 铁皮石斛）。',
       quickPresets: '一键试玩常见家庭组合：',
       preset1: '办公护眼补气篮（枸杞、菊花、黄芪、大枣）',
       preset2: '广式祛湿煲汤篮（山药、茯苓、莲子、芡实）',
@@ -329,19 +341,19 @@ export const UI_COPY = {
       partialMatch: '匹配度',
       haveHerbs: '已有药材',
       missingHerbs: '尚缺药材（点击可查价与用法）',
-      searchHerbs: '快速筛选药材加入配伍...',
+      searchHerbs: '在 218 味药材中快速筛选...',
     },
     guide: {
       title: '中药煎煮与家庭储藏完全指南',
       subtitle:
-        '面向海内外用户的实用本草操作手册：从砂锅器具选择、文武火候、先煎后下包煎，到不同质地药材如何防潮、防走油与防虫蛀。',
+        '面向海内外用户的实用本草操作手册：从砂锅器具选择、文武火候、先煎后下包煎烊化，到不同质地药材如何防潮、防走油与防虫蛀。',
       decoctionTitle: '传统中药煎煮六大黄金法则',
       storageTitle: '按药材质地分类的家庭储藏指南',
       faqTitle: '常见问题解答（FAQ）',
     },
     disclaimer: {
       title: '免责声明与健康提示',
-      body: '本草图鉴（Bencao Atlas）旨在提供《神农本草经》《本草纲目》等传统中医药文化科普、参考价格区间与常规煎煮储藏知识，不构成任何医疗诊断或个体化处方建议。若存在基础疾病、孕期/哺乳期、或正在服用抗凝药（如华法林、阿司匹林）与降压/降糖等处方药，请在服用任何中药材前咨询执业医师或中医师。参考价格因产地、年份、炮制工艺及海内外渠道存在合理浮动。',
+      body: '本草图鉴（Bencao Atlas）旨在提供《神农本草经》《本草纲目》《本草纲目拾遗》等传统中医药文化科普、参考价格区间与常规煎煮储藏知识，不构成任何医疗诊断或个体化处方建议。若存在基础疾病、孕期/哺乳期、或正在服用抗凝药（如华法林、阿司匹林）与降压/降糖等处方药，请在服用任何中药材前咨询执业医师或中医师。参考价格因产地、年份、炮制工艺及海内外渠道存在合理浮动。',
     },
     footer: {
       tagline: '以现代清晰交互，连接千年中华本草智慧与全球养生爱好者。',
@@ -397,6 +409,7 @@ export const MERIDIAN_LABELS: Record<Meridian, { en: string; zh: string }> = {
 export const SOURCE_LABELS: Record<ClassicSource, { en: string; zh: string }> = {
   shennong: { en: 'Shennong Bencao Jing', zh: '《神农本草经》' },
   gangmu: { en: 'Bencao Gangmu', zh: '《本草纲目》' },
+  shiyi: { en: 'Bencao Gangmu Shiyi', zh: '《本草纲目拾遗》' },
   both: { en: 'Shennong & Bencao Gangmu', zh: '《神农本草经》·《本草纲目》' },
 };
 
@@ -405,6 +418,7 @@ export const GRADE_LABELS: Record<ClassicGrade, { en: string; zh: string }> = {
   middle: { en: 'Middle Grade', zh: '中品' },
   lower: { en: 'Lower Grade', zh: '下品' },
   'gangmu-entry': { en: 'Gangmu Classic', zh: '纲目名药' },
+  'shiyi-entry': { en: 'Shiyi Addition', zh: '拾遗增补' },
 };
 
 export const PRICE_TIER_LABELS: Record<PriceTier, { en: string; zh: string }> = {
@@ -430,6 +444,7 @@ export const DECOCTION_SPECIAL_LABELS: Record<DecoctionSpecial, { en: string; zh
   'add-last': { en: 'Add Last (3–10m)', zh: '后下' },
   'wrap-decoct': { en: 'Wrap in Gauze', zh: '包煎' },
   'simmer-separate': { en: 'Simmer Separately', zh: '另煎' },
+  dissolve: { en: 'Melt / Dissolve', zh: '烊化' },
   steep: { en: 'Steep / Stir Powder', zh: '冲服 / 泡服' },
 };
 

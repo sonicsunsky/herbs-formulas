@@ -7,47 +7,50 @@ const basePathRaw = process.env.VITE_BASE_PATH || '/';
 const basePath = basePathRaw.endsWith('/') ? basePathRaw : `${basePathRaw}/`;
 const siteOrigin = (
   process.env.SITE_ORIGIN ||
-  (basePath !== '/' ? 'https://sonicsunsky.github.io' : 'https://bencao-atlas.example.com')
+  (basePath !== '/' ? 'https://sonicsunsky.github.io' : 'https://herbs-formulas.cloud.run')
 ).replace(/\/+$/, '');
 const siteBaseUrl = `${siteOrigin}${basePath}`;
 
 function extractEntries(filePath, fields) {
   const src = fs.readFileSync(filePath, 'utf8');
   const results = [];
-  const blockRegex = /\{\s*id:\s*'([^']+)'[\s\S]*?(?=\n  \},\n  \{|\n  \},\n\];)/g;
-  let match;
-  while ((match = blockRegex.exec(src)) !== null) {
-    const block = match[0];
-    const item = { id: match[1] };
+  const idRegex = /^\s+id:\s*'([^']+)'/gm;
+  const positions = [];
+  let m;
+  while ((m = idRegex.exec(src)) !== null) {
+    positions.push({ id: m[1], index: m.index });
+  }
+  for (let i = 0; i < positions.length; i++) {
+    const start = positions[i].index;
+    const end = i + 1 < positions.length ? positions[i + 1].index : src.length;
+    const block = src.slice(start, end);
+    const item = { id: positions[i].id };
     for (const field of fields) {
-      const m = block.match(new RegExp(`${field}:\\s*'([^']+)'`));
-      if (m) item[field] = m[1];
+      const fm = block.match(new RegExp(`${field}:\\s*(?:'([^']*)'|"([^"]*)")`));
+      if (fm) item[field] = fm[1] ?? fm[2];
     }
     results.push(item);
   }
   return results;
 }
 
-const herbs = [
-  ...extractEntries(path.join(rootDir, 'src/data/herbsPart1.ts'), [
-    'zhName',
-    'pinyin',
-    'enName',
-    'latinName',
-  ]),
-  ...extractEntries(path.join(rootDir, 'src/data/herbsPart2.ts'), [
-    'zhName',
-    'pinyin',
-    'enName',
-    'latinName',
-  ]),
+const herbFiles = [
+  'src/data/herbsPart1.ts',
+  'src/data/herbsPart2.ts',
+  'src/data/herbsPart3.ts',
+  'src/data/herbsPart4.ts',
+  'src/data/herbsPart5.ts',
+  'src/data/herbsPart6.ts',
 ];
 
-const formulas = extractEntries(path.join(rootDir, 'src/data/formulas.ts'), [
-  'zhName',
-  'pinyin',
-  'enName',
-]);
+const herbs = herbFiles.flatMap((rel) =>
+  extractEntries(path.join(rootDir, rel), ['zhName', 'pinyin', 'enName', 'latinName'])
+);
+
+const formulaFiles = ['src/data/formulas.ts', 'src/data/formulasPart2.ts'];
+const formulas = formulaFiles.flatMap((rel) =>
+  extractEntries(path.join(rootDir, rel), ['zhName', 'pinyin', 'enName'])
+);
 
 // 1. Write SEO manifest for Cloud Run server-side meta injection
 fs.writeFileSync(
@@ -67,14 +70,13 @@ const staticJsonLd = {
       alternateName: 'Chinese Medicinal Herbs & Classical Formulas Compendium',
       url: siteBaseUrl,
       inLanguage: ['en', 'zh-Hans'],
-      description:
-        'Bilingual Traditional Chinese Medicine reference featuring 40 Chinese medicinal herbs (properties, pricing, dosage, decoction, storage) and 20 classical daily formulas from Shennong Bencao Jing and Bencao Gangmu.',
+      description: `Bilingual Traditional Chinese Medicine reference featuring ${herbs.length} high-frequency Chinese medicinal herbs (properties, pricing, dosage, decoction, storage) and ${formulas.length} classical daily formulas from Shennong Bencao Jing, Bencao Gangmu, and Bencao Gangmu Shiyi.`,
     },
     {
       '@type': 'ItemList',
       name: 'Chinese Medicinal Herbs (中药材目录)',
       numberOfItems: herbs.length,
-      itemListElement: herbs.map((h, i) => ({
+      itemListElement: herbs.slice(0, 60).map((h, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: `${h.enName} (${h.zhName})`,
@@ -83,9 +85,9 @@ const staticJsonLd = {
     },
     {
       '@type': 'ItemList',
-      name: 'Classical Daily TCM Formulas (神农本草经与本草纲目日常药方)',
+      name: 'Classical Daily TCM Formulas (三大本草经典日常药方)',
       numberOfItems: formulas.length,
-      itemListElement: formulas.map((f, i) => ({
+      itemListElement: formulas.slice(0, 40).map((f, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: `${f.enName} (${f.zhName})`,
@@ -101,7 +103,7 @@ indexHtml = indexHtml.replace(
 );
 fs.writeFileSync(indexHtmlPath, indexHtml, 'utf8');
 
-// 3. Generate sitemap.xml with bilingual hreflang links
+// 3. Generate sitemap.xml with bilingual hreflang links for all routes
 const today = new Date().toISOString().slice(0, 10);
 const routes = [
   { path: '', priority: '1.0', changefreq: 'weekly' },
@@ -168,5 +170,5 @@ const notFoundHtml = `<!doctype html>
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
 console.log(
-  `SEO postbuild complete: ${herbs.length} herbs, ${formulas.length} formulas, sitemap.xml, robots.txt, 404.html generated (base=${basePath}).`
+  `SEO postbuild complete: ${herbs.length} herbs, ${formulas.length} formulas, ${routes.length} bilingual sitemap URLs generated (base=${basePath}).`
 );

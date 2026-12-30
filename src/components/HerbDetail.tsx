@@ -108,11 +108,20 @@ export function HerbDetail({
         <div className="monograph-title-row">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
-              <span className={`seal-stamp ${herb.classicGrade === 'gangmu-entry' ? 'gangmu' : ''}`}>
+              <span
+                className={`seal-stamp ${
+                  herb.classicGrade === 'gangmu-entry' || herb.classicGrade === 'shiyi-entry'
+                    ? 'gangmu'
+                    : ''
+                }`}
+              >
                 {tText(GRADE_LABELS[herb.classicGrade], lang)}
               </span>
               <span className="chip">{tText(SOURCE_LABELS[herb.classicSource], lang)}</span>
               <span className="chip">{tText(CATEGORY_LABELS[herb.category], lang)}</span>
+              {herb.foodMedicineHomology && (
+                <span className="chip chip-fmh">{copy.card.fmhBadge}</span>
+              )}
             </div>
             <h1>
               {lang === 'zh' ? `${herb.zhName} · ${herb.enName}` : `${herb.enName} (${herb.zhName})`}

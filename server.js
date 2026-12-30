@@ -64,8 +64,8 @@ function renderHtmlWithSeo(pathname, searchParams, reqHost, proto) {
       : 'Bencao Atlas | Chinese Medicinal Herbs, Prices, Decoction, Storage & Classical Formulas';
   let desc =
     lang === 'zh'
-      ? '中英双语中草药查询平台：40味常用中药材的四气五味、参考价格、用法、煎药与家庭储藏，及20首《神农本草经》《本草纲目》经典日常药方。'
-      : 'Bilingual Chinese materia medica guide: 40 herbs with nature, flavor, prices, dosage, decoction & storage, plus 20 Shennong Bencao Jing & Bencao Gangmu daily formulas.';
+      ? `中英双语中草药查询平台：${manifest.herbs.size} 味高频常用中药材（药食同源、《神农本草经》《本草纲目》《本草纲目拾遗》）的四气五味、参考价格、用法、煎药与家庭储藏，及 ${manifest.formulas.size} 首经典日常药方。`
+      : `Bilingual Chinese materia medica guide: ${manifest.herbs.size} high-frequency Chinese herbs with nature, flavor, prices, dosage, decoction & storage, plus ${manifest.formulas.size} classical daily formulas.`;
 
   const segments = pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
   if (segments[0] === 'herb' && segments[1] && manifest.herbs.has(segments[1])) {
@@ -161,7 +161,7 @@ const server = http.createServer((req, res) => {
   // Dynamic sitemap.xml with live Cloud Run host when deployed
   if (pathname === '/sitemap.xml' && fs.existsSync(path.join(distDir, 'sitemap.xml'))) {
     const rawSitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
-    const liveSitemap = rawSitemap.replace(/https:\/\/bencao-atlas\.example\.com/g, `${proto}://${reqHost}`);
+    const liveSitemap = rawSitemap.replace(/https:\/\/(?:bencao-atlas\.example\.com|herbs-formulas\.cloud\.run)/g, `${proto}://${reqHost}`);
     sendCompressed(req, res, 200, 'application/xml; charset=utf-8', Buffer.from(liveSitemap, 'utf8'), 'public, max-age=3600');
     return;
   }

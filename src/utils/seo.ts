@@ -94,8 +94,8 @@ export function updateDocumentSeo(route: RouteView, lang: Lang): void {
       : 'Bencao Atlas | Chinese Medicinal Herbs, Prices, Decoction, Storage & Classical Formulas';
   let description =
     lang === 'zh'
-      ? '中英双语中草药查询平台：涵盖40味常用中药材的四气五味、参考价格、用法禁忌、煎药方法与家庭储藏，以及20首《神农本草经》与《本草纲目》经典日常药方和药材配伍器。'
-      : 'Bilingual Traditional Chinese Medicine reference: search 40 Chinese herbs by properties, price, dosage, decoction & storage, and combine them into 20 classical Shennong Bencao Jing & Bencao Gangmu daily formulas.';
+      ? `中英双语中草药查询平台：涵盖 ${HERBS.length} 味高频实用中药材（药食同源与《神农本草经》《本草纲目》《本草纲目拾遗》）的四气五味、参考价格、用法禁忌、煎药方法与家庭储藏，以及 ${FORMULAS.length} 首经典日常药方与智能配伍器。`
+      : `Bilingual Traditional Chinese Medicine reference: search ${HERBS.length} high-frequency Chinese herbs by properties, price, dosage, decoction & storage, and combine them into ${FORMULAS.length} classical daily formulas from Shennong Bencao Jing, Bencao Gangmu & Shiyi.`;
 
   let structuredData: Record<string, unknown> = {
     '@context': 'https://schema.org',

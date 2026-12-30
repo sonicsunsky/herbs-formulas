@@ -149,7 +149,7 @@ export function Hero({
               <span>{copy.hero.stats.formulas}</span>
             </div>
             <div className="stat-item">
-              <strong>2</strong>
+              <strong>3</strong>
               <span>{copy.hero.stats.classics}</span>
             </div>
             <div className="stat-item">
