@@ -1,0 +1,50 @@
+:root {
+  /* Editorial Apothecary Palette */
+  --bg-paper: #f7f3eb;
+  --bg-paper-deep: #efe9dc;
+  --bg-card: #fcf9f2;
+  --bg-elevated: #ffffff;
+  --bg-tint-sage: #edf3ef;
+  --bg-tint-amber: #fbf3e4;
+  --bg-tint-cinnabar: #faeeec;
+  --bg-tint-cool: #edf3f7;
+
+  /* Ink & Typography Colors */
+  --ink-primary: #1e201e;
+  --ink-secondary: #4c524a;
+  --ink-muted: #70776d;
+  --ink-inverse: #faf7f0;
+
+  /* Brand & Botanical Accents */
+  --sage: #2c5545;
+  --sage-hover: #214235;
+  --sage-soft: #4e7a67;
+  --cinnabar: #a93d2d;
+  --cinnabar-soft: #c95847;
+  --amber: #9d6b26;
+  --amber-warm: #c58d38;
+  --slate-cool: #345c7a;
+  --ice-cold: #245074;
+
+  /* Hairlines & Elevation */
+  --border-subtle: rgba(30, 32, 30, 0.11);
+  --border-strong: rgba(30, 32, 30, 0.22);
+  --shadow-card: 0 2px 10px rgba(30, 32, 30, 0.045), 0 1px 2px rgba(30, 32, 30, 0.04);
+  --shadow-hover: 0 10px 26px rgba(30, 32, 30, 0.085), 0 2px 6px rgba(30, 32, 30, 0.05);
+  --shadow-float: 0 16px 38px rgba(30, 32, 30, 0.12);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --container-max: 1240px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
